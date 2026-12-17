@@ -3,7 +3,7 @@ import { Icon } from '../core/icon';
 import { AssistantService } from '../core/assistant.service';
 import { ThemeService } from '../core/theme.service';
 import { ScrollService } from '../core/scroll.service';
-import { NAV_LINKS } from '../data/portfolio.data';
+import { NAV_LINKS, PROFILE } from '../data/portfolio.data';
 
 @Component({
   selector: 'app-navbar',
@@ -46,6 +46,10 @@ import { NAV_LINKS } from '../data/portfolio.data';
                   [attr.aria-label]="theme.isDark() ? 'Switch to light theme' : 'Switch to dark theme'">
             <app-icon [name]="theme.isDark() ? 'sun' : 'moon'" [size]="17" />
           </button>
+          <a class="icon-btn" [href]="profile.portfolioOs" target="_blank" rel="noopener noreferrer"
+             aria-label="Kishore.OS, AI Portfolio OS (opens in a new tab)" title="Kishore.OS — AI Portfolio OS">
+            <app-icon name="terminal" [size]="16" />
+          </a>
           <button class="btn btn-primary resume-btn" type="button" (click)="openResume.emit()">
             <app-icon name="file" [size]="15" /> Resume
           </button>
@@ -64,6 +68,10 @@ import { NAV_LINKS } from '../data/portfolio.data';
               <span class="num">0{{ i + 1 }}</span>{{ l.label }}
             </a>
           }
+          <a [href]="profile.portfolioOs" target="_blank" rel="noopener noreferrer" (click)="menuOpen.set(false)"
+             [style.animation-delay]="links.length * 35 + 'ms'">
+            <app-icon name="terminal" [size]="15" />Kishore.OS — AI Portfolio OS<app-icon name="external" [size]="13" />
+          </a>
           <button class="btn btn-primary" type="button" (click)="menuOpen.set(false); openResume.emit()">
             <app-icon name="file" [size]="15" /> View Resume
           </button>
@@ -79,6 +87,7 @@ export class Navbar {
   private readonly destroyRef = inject(DestroyRef);
   private readonly scroll = inject(ScrollService);
   protected readonly links = NAV_LINKS;
+  protected readonly profile = PROFILE;
   readonly openResume = output<void>();
 
   protected readonly scrolled = signal(false);
